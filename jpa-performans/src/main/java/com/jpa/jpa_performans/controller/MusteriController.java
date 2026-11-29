@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-
 import com.jpa.jpa_performans.entity.Musteri;
 import com.jpa.jpa_performans.service.MusteriService;
 
@@ -99,4 +98,18 @@ public class MusteriController {
         return musteriService.musterileriSayfaliGetir(page, size, sortBy, direction);
     }
 
+    @GetMapping("/filtrele")
+    public List<Musteri> ismeGoreMusteriGetir(@RequestParam String name) {
+        return musteriService.ismeGoreMusteriGetir(name);
+    }
+
+    @GetMapping("/soyadaGoreFiltrele")
+    public List<Musteri> soyadaGoreMusteriGetir(@RequestParam String soyad) {
+        return musteriService.soyadaGoreMusteriGetir(soyad);
+    }
+
+    @GetMapping("/filtrele-isme-soyada-gore")
+    public List<Musteri> ismeVeSoyadaGore(@RequestParam String name, @RequestParam String soyad) {
+        return musteriService.ismeVeSoyadaGoreFiltrele(name, soyad);
+    }
 }

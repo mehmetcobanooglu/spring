@@ -2,12 +2,14 @@ package com.jpa.jpa_performans.service;
 
 import java.util.List;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Pageable;
 import com.jpa.jpa_performans.entity.Musteri;
 import com.jpa.jpa_performans.repository.MusteriRepository;
+import com.jpa.jpa_performans.specification.MusteriSpecification;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -197,4 +199,21 @@ public class MusteriService {
         return musteriRepository.findAll(pageable);
     }
 
+    public List<Musteri> ismeGoreMusteriGetir(String name) {
+
+        Specification<Musteri> specification = MusteriSpecification.ismeGoreFiltrele(name);
+        return musteriRepository.findAll(specification);
+    }
+
+    public List<Musteri> soyadaGoreMusteriGetir(String soyad) {
+        Specification<Musteri> specification = MusteriSpecification.soyadaGoreFiltrele(soyad);
+        return musteriRepository.findAll(specification);
+    }
+
+    public List<Musteri> ismeVeSoyadaGoreFiltrele(String name, String soyad) {
+        Specification<Musteri> nameSpec = MusteriSpecification.ismeGoreFiltrele(name);
+        Specification<Musteri> soyadSpec = MusteriSpecification.soyadaGoreFiltrele(soyad);
+        Specification<Musteri> birlesikSpec = nameSpec.and(soyadSpec);
+        return musteriRepository.findAll(birlesikSpec);
+    }
 }
