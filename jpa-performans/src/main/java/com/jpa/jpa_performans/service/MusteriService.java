@@ -3,6 +3,7 @@ package com.jpa.jpa_performans.service;
 import java.util.List;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.beans.factory.BeanRegistry.Spec;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -215,5 +216,25 @@ public class MusteriService {
         Specification<Musteri> soyadSpec = MusteriSpecification.soyadaGoreFiltrele(soyad);
         Specification<Musteri> birlesikSpec = nameSpec.and(soyadSpec);
         return musteriRepository.findAll(birlesikSpec);
+    }
+
+    public List<Musteri> ismeVeyaSoyadaGoreFiltrele(String name, String soyad) {
+        Specification<Musteri> nameSpec = MusteriSpecification.ismeGoreFiltrele(name);
+        Specification<Musteri> soyadSpec = MusteriSpecification.soyadaGoreFiltrele(soyad);
+        Specification<Musteri> birlesikSpec = nameSpec.or(soyadSpec);
+        return musteriRepository.findAll(birlesikSpec);
+    }
+
+    public List<Musteri> ismeGoreArama(String name) {
+
+        Specification<Musteri> specification = MusteriSpecification.ismeGoreArama(name);
+
+        return musteriRepository.findAll(specification);
+    }
+
+    public List<Musteri> dinamikFiltre(String name, String soyad) {
+        Specification<Musteri> specification = MusteriSpecification.dinamikFiltre(name, soyad);
+
+        return musteriRepository.findAll(specification);
     }
 }

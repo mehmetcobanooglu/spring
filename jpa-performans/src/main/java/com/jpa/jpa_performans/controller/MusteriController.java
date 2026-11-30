@@ -112,4 +112,19 @@ public class MusteriController {
     public List<Musteri> ismeVeSoyadaGore(@RequestParam String name, @RequestParam String soyad) {
         return musteriService.ismeVeSoyadaGoreFiltrele(name, soyad);
     }
+
+    @GetMapping("/filtrele-isim-veya-soyad")
+    public List<Musteri> ismeVeyaSoyadaGore(@RequestParam String name, @RequestParam String soyad) {
+        return musteriService.ismeVeyaSoyadaGoreFiltrele(name, soyad);
+    }
+
+    @GetMapping("/isme-gore-arama")
+    public List<Musteri> ismeGoreArama(@RequestParam String name) {
+        return musteriService.ismeGoreArama(name);
+    }
+
+    @GetMapping("/filtreye-gore")
+    public List<Musteri> dinamikFiltre(@RequestParam String name, @RequestParam String soyad) {
+        return musteriService.dinamikFiltre(name, soyad);
+    }
 }
