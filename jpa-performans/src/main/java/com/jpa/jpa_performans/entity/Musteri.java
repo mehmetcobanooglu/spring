@@ -16,6 +16,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -45,4 +46,7 @@ public class Musteri {
     @OneToMany(mappedBy = "musteri", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Siparis> siparisler = new ArrayList<>();
 
+    // Optimistic Locking
+    @Version
+    private Integer version;
 }

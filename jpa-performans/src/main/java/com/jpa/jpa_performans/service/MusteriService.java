@@ -237,4 +237,33 @@ public class MusteriService {
 
         return musteriRepository.findAll(specification);
     }
+
+    @Transactional
+    public void musteriGuncelle(Long id, String yeniIsim) {
+        Musteri musteri = musteriRepository.findById(id).orElseThrow();
+
+        musteri.setName(yeniIsim);
+    }
+
+    @Transactional
+    public void optimisticConflictTest(Long id) {
+        Musteri musteri = musteriRepository.findById(id)
+                .orElseThrow();
+
+        // 2. Eski sürümü taklit edecek detached nesne oluştur
+        Musteri eskiMusteri = new Musteri();
+        eskiMusteri.setId(musteri.getId());
+        eskiMusteri.setName(musteri.getName());
+        eskiMusteri.setSoyad(musteri.getSoyad());
+        eskiMusteri.setEmail(musteri.getEmail());
+        eskiMusteri.setVersion(musteri.getVersion());
+
+        // 3. Managed nesneyi güncelle ve DB'ye yaz
+        musteri.setName("A Kullanıcısı");
+        musteriRepository.flush();
+
+        // 4. Eski version taşıyan nesneyi merge etmeye çalış
+        eskiMusteri.setName("B Kullanıcısı");
+        musteriRepository.saveAndFlush(eskiMusteri);
+    }
 }

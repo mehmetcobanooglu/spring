@@ -127,4 +127,16 @@ public class MusteriController {
     public List<Musteri> dinamikFiltre(@RequestParam String name, @RequestParam String soyad) {
         return musteriService.dinamikFiltre(name, soyad);
     }
+
+    @PutMapping("/optimistic-test/{id}")
+    public String optimisticTest(@PathVariable Long id, @RequestParam String name) {
+        musteriService.musteriGuncelle(id, name);
+        return "Müşteri Güncellendi: " + name;
+    }
+
+    @PutMapping("/optimistic-conflict-test/{id}")
+    public String optimisticConflictTest(@PathVariable Long id) {
+        musteriService.optimisticConflictTest(id);
+        return "Optimistic Locking testi tamamlandı";
+    }
 }
